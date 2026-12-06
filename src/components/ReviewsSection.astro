@@ -1,0 +1,62 @@
+---
+import { BUSINESS, REVIEWS } from "../data/business";
+---
+
+<section class="section section-cream" id="reviews">
+  <div class="container">
+    <div class="reviews-head reveal">
+      <div>
+        <span class="eyebrow eyebrow-terracotta" data-i18n="reviewsEyebrow">Verified Google Reviews</span>
+        <h2 class="section-title section-title-dark" data-i18n="reviewsTitle">
+          Loved by 437+ Roanoke Diners
+        </h2>
+      </div>
+
+      <div class="reviews-score-card">
+        <div class="score-big">{BUSINESS.rating}</div>
+        <div class="score-detail">
+          <div class="score-stars" aria-label="4.7 out of 5 stars">★★★★★</div>
+          <p data-i18n="scoreMeta">4.7 average across 437 Google reviews</p>
+          <a
+            href={BUSINESS.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="score-link"
+            data-i18n="readAllReviews"
+          >
+            Read All Reviews on Google Maps →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      {
+        REVIEWS.map((review) => (
+          <article class="review-card reveal">
+            <div class="review-top">
+              <span class="review-stars" aria-label={`${review.stars} out of 5 stars`}>
+                {"★".repeat(review.stars)}
+              </span>
+              <span
+                class="review-highlight js-rev-highlight"
+                data-hl-en={review.highlight}
+                data-hl-es={review.highlightEs}
+              >
+                {review.highlight}
+              </span>
+            </div>
+            <p class="review-quote">“{review.text}”</p>
+            <div class="review-author">
+              <span class="author-avatar" aria-hidden="true">{review.initials}</span>
+              <div>
+                <strong>{review.author}</strong>
+                <span class="author-source" data-i18n="googleReviewer">Verified Google Review</span>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

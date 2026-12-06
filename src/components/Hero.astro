@@ -1,0 +1,133 @@
+---
+import { Image } from "astro:assets";
+import { BUSINESS, SHOP_IMAGES } from "../data/business";
+---
+
+<section class="hero" id="top">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="hero-status-row">
+        <span class="status-pill js-open-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="js-status-text">Open Daily · 9:00 AM – 9:00 PM</span>
+        </span>
+        <span class="hero-rating-chip">
+          <span class="star-gold" aria-hidden="true">★</span>
+          <strong>{BUSINESS.rating}</strong>
+          <span data-i18n="heroReviewChip">(437 Google Reviews)</span>
+        </span>
+      </div>
+
+      <p class="eyebrow eyebrow-marigold" data-i18n="heroEyebrow">
+        Bienvenidos · Mexican &amp; Honduran Street Kitchen
+      </p>
+
+      <h1 class="hero-title" data-i18n-html="heroTitle">
+        Fire-Kissed Tacos.<br /><em>Handmade Masa &amp; Soul.</em>
+      </h1>
+
+      <p class="hero-lead" data-i18n="heroLead">
+        From warm corn-tortilla street tacos and griddled pork-and-cheese pupusas to loaded tortas, pollo con tajadas, and our legendary homemade red &amp; green salsas—cooked fresh to order every day on Williamson Road.
+      </p>
+
+      <div class="hero-cta-row">
+        <a href="#menu" class="btn btn-terracotta btn-lg" data-i18n="exploreMenu">
+          Explore the Menu
+        </a>
+        <a href={BUSINESS.phoneHref} class="btn btn-marigold btn-lg" data-i18n="callOrder">
+          Call (540) 240-7981
+        </a>
+        <a
+          href={BUSINESS.directionsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline-light btn-lg"
+          data-i18n="getDirectionsShort"
+        >
+          Directions
+        </a>
+      </div>
+
+      <div class="hero-quick-facts">
+        <div class="quick-fact">
+          <span class="quick-fact-k" data-i18n="factLocationK">Location</span>
+          <span class="quick-fact-v">{BUSINESS.streetFull}, Roanoke</span>
+        </div>
+        <div class="quick-fact">
+          <span class="quick-fact-k" data-i18n="factHoursK">Hours</span>
+          <span class="quick-fact-v" data-i18n="factHoursV">Open 7 Days · 9 AM – 9 PM</span>
+        </div>
+        <div class="quick-fact">
+          <span class="quick-fact-k" data-i18n="factPriceK">Typical Meal</span>
+          <span class="quick-fact-v" data-i18n="factPriceV">$10–$20 · Dine-In, Takeout &amp; Delivery</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-photo-main">
+        <Image
+          src={SHOP_IMAGES.truckExterior}
+          alt="Taquería El Paso red-and-yellow food truck and umbrella picnic tables at 4804 Williamson Rd NW in Roanoke, VA"
+          widths={[560, 960, 1280]}
+          sizes="(max-width: 960px) 100vw, 48vw"
+          format="webp"
+          quality={84}
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div class="hero-photo-badge">
+          <span class="badge-eyebrow" data-i18n="heroBadgeTop">Williamson Rd Patio</span>
+          <strong data-i18n="heroBadgeBottom">Shaded Picnic Tables &amp; Free Parking</strong>
+        </div>
+      </div>
+
+      <div class="hero-photo-inset">
+        <Image
+          src={SHOP_IMAGES.streetTacos}
+          alt="Fresh corn tortilla street tacos with cilantro, onions, lime wedges, and homemade salsa cups"
+          widths={[320, 540]}
+          sizes="(max-width: 960px) 45vw, 240px"
+          format="webp"
+          quality={84}
+          loading="eager"
+        />
+        <span class="inset-label" data-i18n="heroInsetCap">Fresh Off the Comal · House Salsas</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="proof-ribbon">
+    <div class="container proof-ribbon-grid">
+      <div class="ribbon-item">
+        <span class="ribbon-icon" aria-hidden="true">★</span>
+        <div>
+          <strong>4.7 / 5.0 Google Rating</strong>
+          <span data-i18n="ribReviews">437 verified Roanoke &amp; NRV diners</span>
+        </div>
+      </div>
+      <div class="ribbon-item">
+        <span class="ribbon-icon" aria-hidden="true">✦</span>
+        <div>
+          <strong data-i18n="ribDualTitle">Mexican &amp; Honduran Kitchen</strong>
+          <span data-i18n="ribDualSub">Tacos, pupusas, tortas &amp; tajadas</span>
+        </div>
+      </div>
+      <div class="ribbon-item">
+        <span class="ribbon-icon" aria-hidden="true">♨</span>
+        <div>
+          <strong data-i18n="ribSalsaTitle">Two Housemade Salsas</strong>
+          <span data-i18n="ribSalsaSub">Fiery Salsa Roja &amp; cool Salsa Verde</span>
+        </div>
+      </div>
+      <div class="ribbon-item">
+        <span class="ribbon-icon" aria-hidden="true">◉</span>
+        <div>
+          <strong data-i18n="ribLangTitle">English &amp; Español</strong>
+          <span data-i18n="ribLangSub">Cards accepted · Kids &amp; groups welcome</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

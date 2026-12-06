@@ -1,0 +1,80 @@
+---
+import { Image } from "astro:assets";
+import { AMENITIES, BUSINESS, SHOP_IMAGES } from "../data/business";
+---
+
+<section class="section section-cream-warm" id="story">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-media reveal">
+        <div class="story-photo-primary">
+          <Image
+            src={SHOP_IMAGES.steakMontado}
+            alt="Grilled steak montado topped with two fried eggs, refried black beans, crema, avocado, and queso fresco"
+            widths={[480, 820]}
+            sizes="(max-width: 960px) 100vw, 46vw"
+            format="webp"
+            quality={84}
+            loading="lazy"
+          />
+        </div>
+        <div class="story-photo-secondary">
+          <Image
+            src={SHOP_IMAGES.sweetPlantains}
+            alt="Caramelized fried sweet plantains served alongside refried black beans and crema"
+            widths={[360, 600]}
+            sizes="(max-width: 960px) 80vw, 280px"
+            format="webp"
+            quality={84}
+            loading="lazy"
+          />
+          <div class="story-heritage-card">
+            <span class="heritage-num">437+</span>
+            <span class="heritage-label" data-i18n="heritageLabel">Reviews Across Roanoke &amp; the NRV</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-copy reveal">
+        <span class="eyebrow eyebrow-terracotta" data-i18n="storyEyebrow">
+          Our Roots · Owner Josue Vazquez
+        </span>
+        <h2 class="section-title section-title-dark" data-i18n="storyTitle">
+          From Humble Food Truck to Roanoke’s Favorite Corner
+        </h2>
+        <p class="story-lead" data-i18n="storyP1">
+          Longtime fans remember owner <strong>Josue Vazquez</strong> from the original taco truck in Christiansburg and the bustling counter inside Tienda Latina Emily. Today, those exact same beloved recipes—pineapple-kissed Pastor tacos, carne asada, handmade pupusas, and Honduran comfort plates—are sizzling daily at our vibrant red-and-yellow kitchen on Williamson Road.
+        </p>
+        <p class="story-body" data-i18n="storyP2">
+          Pull into our free lot, order straight from the window, and grab a seat under the red patio umbrellas—or call ahead at <strong>{BUSINESS.phoneDisplay}</strong> so your tacos, tortas, and tajadas are piping hot the minute you arrive.
+        </p>
+
+        <ul class="amenity-grid" aria-label="Restaurant Amenities">
+          {
+            AMENITIES.map((am) => (
+              <li class="amenity-chip">
+                <span class="amenity-check" aria-hidden="true">✓</span>
+                <span data-i18n={am.key}>{am.label}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="story-actions">
+          <button type="button" class="btn btn-terracotta js-open-order" data-i18n="orderPickup">
+            Order Ahead
+          </button>
+          <a
+            href={BUSINESS.directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline-dark"
+            data-i18n="visitWilliamson"
+          >
+            Navigate to 4804 Williamson Rd
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

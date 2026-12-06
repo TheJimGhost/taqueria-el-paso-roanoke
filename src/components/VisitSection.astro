@@ -1,0 +1,110 @@
+---
+import { Image } from "astro:assets";
+import { BUSINESS, HOURS_ROWS, SHOP_IMAGES } from "../data/business";
+---
+
+<section class="section section-espresso" id="visit">
+  <div class="container">
+    <div class="visit-grid">
+      <div class="visit-info reveal">
+        <span class="eyebrow eyebrow-marigold" data-i18n="visitEyebrow">Location &amp; Hours</span>
+        <h2 class="section-title section-title-light" data-i18n="visitTitle">
+          Find Us on Williamson Road
+        </h2>
+
+        <div class="visit-details">
+          <div class="visit-block">
+            <h3 data-i18n="addressHeading">Address</h3>
+            <p class="visit-address">
+              {BUSINESS.name}<br />
+              {BUSINESS.streetFull}<br />
+              {BUSINESS.city}, {BUSINESS.state} {BUSINESS.zip}
+            </p>
+            <p class="visit-sub-note" data-i18n="parkingNote">
+              Free on-site parking lot &amp; street parking · Wheelchair accessible · Plus Code 828W+26
+            </p>
+          </div>
+
+          <div class="visit-block">
+            <h3 data-i18n="phoneHeading">Phone &amp; Social</h3>
+            <p class="visit-phone">
+              <a href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a>
+            </p>
+            <p class="visit-sub-note" data-i18n="socialNote">
+              Follow us: <strong>{BUSINESS.socialHandle}</strong> · No reservations needed — fast counter service
+            </p>
+          </div>
+        </div>
+
+        <div class="hours-card">
+          <div class="hours-card-head">
+            <h3 data-i18n="hoursHeading">Hours of Operation</h3>
+            <span class="status-pill status-pill-sm js-open-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="js-status-text">Open 7 Days</span>
+            </span>
+          </div>
+          <dl class="hours-list" id="hours-list">
+            {
+              HOURS_ROWS.map((row) => (
+                <div class="hours-row" data-day={row.dayIndex}>
+                  <dt data-i18n={row.i18nKey}>{row.label}</dt>
+                  <dd>{row.hours}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+
+        <div class="visit-cta-row">
+          <a href={BUSINESS.phoneHref} class="btn btn-marigold" data-i18n="callNow">
+            Call (540) 240-7981
+          </a>
+          <a
+            href={BUSINESS.directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-terracotta"
+            data-i18n="openDirections"
+          >
+            Get Directions
+          </a>
+          <button type="button" class="btn btn-outline-light js-open-order" data-i18n="orderPickup">
+            Order Ahead
+          </button>
+        </div>
+      </div>
+
+      <div class="visit-map-col reveal">
+        <div class="map-frame">
+          <iframe
+            title={`Taquería El Paso location map at ${BUSINESS.fullAddress}`}
+            src={BUSINESS.osmEmbedUrl}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          >
+          </iframe>
+        </div>
+
+        <div class="map-footer-card">
+          <Image
+            src={SHOP_IMAGES.truckExterior}
+            alt="Taquería El Paso red and yellow food truck and shaded picnic tables"
+            widths={[180, 320]}
+            sizes="88px"
+            format="webp"
+            quality={82}
+            class="map-thumb"
+            loading="lazy"
+          />
+          <div>
+            <strong data-i18n="mapCardTitle">Look for the Red &amp; Yellow Truck with Red Umbrellas</strong>
+            <p data-i18n="mapCardSub">
+              Right at 4804 Williamson Rd NW in Roanoke with pull-in parking and shaded outdoor picnic tables.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

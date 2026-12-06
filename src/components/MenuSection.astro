@@ -1,0 +1,88 @@
+---
+import { BUSINESS, MENU_ITEMS } from "../data/business";
+---
+
+<section class="section section-cream" id="menu">
+  <div class="container">
+    <div class="section-head section-head-split reveal">
+      <div>
+        <span class="eyebrow eyebrow-terracotta" data-i18n="menuEyebrow">Cooked Fresh to Order</span>
+        <h2 class="section-title section-title-dark" data-i18n="menuTitle">
+          Tacos, Pupusas, Tortas &amp; Specialties
+        </h2>
+        <p class="section-intro section-intro-dark" data-i18n="menuIntro">
+          Every order comes hot from the flat-top with fresh lime, cilantro, onions, and our famous housemade red and green sauces. Walk up to the window or call ahead for quick pickup.
+        </p>
+      </div>
+
+      <div class="menu-tabs" role="tablist" aria-label="Menu Categories">
+        <button type="button" class="menu-tab is-active" role="tab" aria-selected="true" data-menu-filter="all" data-i18n="tabAll">
+          All Menu
+        </button>
+        <button type="button" class="menu-tab" role="tab" aria-selected="false" data-menu-filter="tacos" data-i18n="tabTacos">
+          Tacos
+        </button>
+        <button type="button" class="menu-tab" role="tab" aria-selected="false" data-menu-filter="pupusas" data-i18n="tabPupusas">
+          Pupusas
+        </button>
+        <button type="button" class="menu-tab" role="tab" aria-selected="false" data-menu-filter="tortas" data-i18n="tabTortas">
+          Tortas
+        </button>
+        <button type="button" class="menu-tab" role="tab" aria-selected="false" data-menu-filter="specialties" data-i18n="tabSpecialties">
+          Specialties
+        </button>
+      </div>
+    </div>
+
+    <div class="menu-grid" id="menu-grid">
+      {
+        MENU_ITEMS.map((item) => (
+          <article class="menu-card reveal" data-category={item.category}>
+            <div class="menu-card-top">
+              <span class="menu-tag" data-i18n={item.tagKey}>{item.tag}</span>
+              <span class="menu-price">{item.price}</span>
+            </div>
+            <h3 class="menu-card-title" data-i18n={item.nameKey}>{item.name}</h3>
+            <p class="menu-card-desc" data-i18n={item.descKey}>{item.desc}</p>
+            <div class="menu-card-foot">
+              {item.meta && (
+                <span class="menu-meta" data-i18n={item.metaKey}>{item.meta}</span>
+              )}
+              <button
+                type="button"
+                class="menu-order-link js-open-order"
+                data-dish={item.orderValue}
+                data-i18n="orderThis"
+              >
+                Order Ahead →
+              </button>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="menu-feature-strip reveal">
+      <div class="feature-strip-dish">
+        <span class="menu-tag menu-tag-marigold" data-i18n="cenaTag">Honduran Dinner Feature · $15.00</span>
+        <h3 data-i18n="cenaTitle">Cena Típica Hondureña</h3>
+        <p data-i18n="cenaDesc">
+          Grilled carne asada, fried egg, velvety refried beans, caramelized sweet ripe plantains (plátano maduro), queso fresco, sliced avocado, and warm corn tortillas.
+        </p>
+      </div>
+      <div class="feature-strip-cta">
+        <button
+          type="button"
+          class="btn btn-marigold js-open-order"
+          data-dish="Cena Típica Hondureña ($15)"
+          data-i18n="orderCena"
+        >
+          Order Cena Típica
+        </button>
+        <a href={BUSINESS.phoneHref} class="btn btn-outline-light" data-i18n="callNow">
+          Call (540) 240-7981
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

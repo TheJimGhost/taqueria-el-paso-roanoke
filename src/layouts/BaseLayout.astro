@@ -1,0 +1,87 @@
+---
+import "../styles/global.css";
+import { BUSINESS } from "../data/business";
+import { buildStructuredData } from "../data/seo";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Taquería El Paso — Authentic Mexican & Honduran Street Kitchen | 4804 Williamson Rd, Roanoke VA",
+  description = "Taquería El Paso at 4804 Williamson Rd, Roanoke, VA 24012. Rated 4.7★ across 437 Google reviews for street tacos, handmade pupusas, loaded tortas, Honduran specialties, and legendary homemade hot red & mild green salsas. Open daily 9 AM–9 PM.",
+} = Astro.props;
+
+const siteOrigin = (Astro.site?.toString() ?? "https://taqueriaelpasoroanoke.com").replace(/\/$/, "");
+const pathname = Astro.url.pathname;
+const canonicalUrl = `${siteOrigin}${pathname}`;
+const ogImageUrl = `${siteOrigin}/og-image.jpg`;
+const jsonLd = buildStructuredData(siteOrigin, pathname, title, description);
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#1a120e" />
+
+    <!-- Local / GEO Meta Signals -->
+    <meta name="geo.region" content="US-VA" />
+    <meta name="geo.placename" content="Roanoke, Virginia" />
+    <meta name="geo.position" content={`${BUSINESS.lat};${BUSINESS.lng}`} />
+    <meta name="ICBM" content={`${BUSINESS.lat}, ${BUSINESS.lng}`} />
+
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content={BUSINESS.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta
+      property="og:image:alt"
+      content="Taquería El Paso red-and-yellow food truck and shaded umbrella picnic seating at 4804 Williamson Rd NW in Roanoke, VA"
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Inline SVG Favicon (Terracotta & Marigold Cantina Emblem) -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a120e'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%23e6a92e' stroke-width='2.6'/%3E%3Cpath d='M16 38 C16 25 48 25 48 38 Z' fill='%23b84323' stroke='%23faf4ea' stroke-width='2.2'/%3E%3Ccircle cx='32' cy='21' r='3.5' fill='%23e6a92e'/%3E%3C/svg%3E"
+    />
+
+    <!-- Google Fonts: Fraunces + Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- LocalBusiness / Restaurant JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+    <script>
+      import { initSite } from "../scripts/site";
+      initSite();
+    </script>
+  </body>
+</html>

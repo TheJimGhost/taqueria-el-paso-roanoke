@@ -1,0 +1,92 @@
+---
+import { Image } from "astro:assets";
+import { SHOP_IMAGES } from "../data/business";
+---
+
+<section class="section section-espresso salsa-section" id="salsas">
+  <div class="container">
+    <div class="salsa-layout">
+      <div class="salsa-content reveal">
+        <span class="eyebrow eyebrow-marigold" data-i18n="salsaEyebrow">
+          Made Fresh Daily · Roanoke Legend
+        </span>
+        <h2 class="section-title section-title-light" data-i18n="salsaTitle">
+          Homemade Hot Sauce Worth the Drive
+        </h2>
+        <p class="section-intro section-intro-light" data-i18n="salsaIntro">
+          Ask any regular on Williamson Road what makes Taquería El Paso unforgettable and they’ll point straight to our two housemade salsas. Every order includes cups of both—so you can dial in your exact heat.
+        </p>
+
+        <div class="salsa-cards">
+          <article class="salsa-card salsa-card-roja">
+            <div class="salsa-card-head">
+              <div>
+                <span class="salsa-badge salsa-badge-hot" data-i18n="rojaBadge">Very Hot · Fiery</span>
+                <h3 data-i18n="rojaTitle">Salsa Roja</h3>
+              </div>
+              <div class="heat-meter" aria-label="Heat level 5 out of 5">
+                <span class="heat-pip is-hot"></span>
+                <span class="heat-pip is-hot"></span>
+                <span class="heat-pip is-hot"></span>
+                <span class="heat-pip is-hot"></span>
+                <span class="heat-pip is-hot"></span>
+              </div>
+            </div>
+            <p data-i18n="rojaDesc">
+              Deep crimson, smoky roasted chilies with serious punch. A few drops wake up carne asada, tripa, and tortas instantly—respect the heat!
+            </p>
+            <blockquote class="salsa-quote" data-i18n="rojaQuote">
+              “Beware… The hot sauce will light you up.” — Kelly B., Google Review
+            </blockquote>
+          </article>
+
+          <article class="salsa-card salsa-card-verde">
+            <div class="salsa-card-head">
+              <div>
+                <span class="salsa-badge salsa-badge-mild" data-i18n="verdeBadge">Mild · Bright &amp; Creamy</span>
+                <h3 data-i18n="verdeTitle">Salsa Verde</h3>
+              </div>
+              <div class="heat-meter" aria-label="Heat level 1 out of 5">
+                <span class="heat-pip is-mild"></span>
+                <span class="heat-pip"></span>
+                <span class="heat-pip"></span>
+                <span class="heat-pip"></span>
+                <span class="heat-pip"></span>
+              </div>
+            </div>
+            <p data-i18n="verdeDesc">
+              Cool, bright green salsa layered with fresh herbs and gentle tang. Pour it generously over pineapple al pastor tacos, quesadillas, and warm pupusas.
+            </p>
+            <blockquote class="salsa-quote" data-i18n="verdeQuote">
+              “I slather mine with a lot of green sauce and a little bit of red.” — Sai K., Google Review
+            </blockquote>
+          </article>
+        </div>
+
+        <div class="salsa-tip-bar">
+          <span class="tip-pill" data-i18n="salsaTipTag">Pro Move</span>
+          <p data-i18n="salsaTipText">
+            Order your tacos or pupusas with both salsas on the side—layer Salsa Verde first for freshness, then finish with a drizzle of Salsa Roja.
+          </p>
+        </div>
+      </div>
+
+      <div class="salsa-media reveal">
+        <figure class="salsa-photo-tall">
+          <Image
+            src={SHOP_IMAGES.tacoSalsas}
+            alt="Close-up of a steak street taco held above cups of fiery Salsa Roja at Taquería El Paso"
+            widths={[440, 760]}
+            sizes="(max-width: 960px) 100vw, 42vw"
+            format="webp"
+            quality={84}
+            loading="lazy"
+          />
+          <figcaption data-i18n="salsaPhotoCap">
+            Steak taco dipped straight into our smoky Salsa Roja — made fresh every morning.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>

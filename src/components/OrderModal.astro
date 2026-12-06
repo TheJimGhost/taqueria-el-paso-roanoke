@@ -1,0 +1,108 @@
+---
+import { BUSINESS, MENU_ITEMS } from "../data/business";
+---
+
+<div class="modal" id="order-modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+    <button type="button" class="modal-close" data-close-modal aria-label="Close order modal">&times;</button>
+
+    <div id="order-form-view">
+      <span class="eyebrow eyebrow-terracotta" data-i18n="modalEyebrow">Taquería El Paso · 4804 Williamson Rd</span>
+      <h2 class="modal-title" id="order-modal-title" data-i18n="modalTitle">Quick Pickup / Call-Ahead Order</h2>
+      <p class="modal-sub" data-i18n="modalSub">
+        Build your order below and we’ll prepare an instant text or direct call to our window at (540) 240-7981 so your food is sizzling hot when you pull up.
+      </p>
+
+      <form id="order-form" class="order-form" novalidate>
+        <div class="form-field">
+          <label for="ord-dish" data-i18n="lblDish">Main Dish</label>
+          <select id="ord-dish" name="dish">
+            {
+              MENU_ITEMS.map((item) => (
+                <option value={item.orderValue}>{item.orderValue}</option>
+              ))
+            }
+            <option value="Cena Típica Hondureña ($15)">Cena Típica Hondureña ($15)</option>
+          </select>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="ord-protein" data-i18n="lblProtein">Meat / Filling Choice</label>
+            <select id="ord-protein" name="protein">
+              <option value="Carne Asada (Steak)">Carne Asada (Steak)</option>
+              <option value="Al Pastor (with Pineapple)">Al Pastor (w/ Pineapple)</option>
+              <option value="Pollo (Chicken)">Pollo (Chicken)</option>
+              <option value="Chorizo (Mexican Sausage)">Chorizo</option>
+              <option value="Carnitas (Pork)">Carnitas (Pork)</option>
+              <option value="Tripa (Crispy Tripe)">Tripa (Tripe)</option>
+              <option value="Chicharrón & Cheese (Pupusa)">Chicharrón &amp; Cheese</option>
+              <option value="Cheese / Beans / Default">Cheese / Beans / As Listed</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="ord-salsa" data-i18n="lblSalsa">Homemade Salsa</label>
+            <select id="ord-salsa" name="salsa">
+              <option value="Both — Fiery Red & Mild Green">Both (Hot Red &amp; Mild Green)</option>
+              <option value="Salsa Roja (Very Hot Red)">Salsa Roja (Very Hot)</option>
+              <option value="Salsa Verde (Mild Green)">Salsa Verde (Mild)</option>
+              <option value="No Salsa">No Salsa</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="ord-pickup" data-i18n="lblPickup">Pickup Timing</label>
+            <select id="ord-pickup" name="pickup">
+              <option value="ASAP (15–20 mins)">ASAP (15–20 mins)</option>
+              <option value="In 30 minutes">In 30 minutes</option>
+              <option value="In 45 minutes">In 45 minutes</option>
+              <option value="Later Today">Later Today</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="ord-name" data-i18n="lblName">Your Name</label>
+            <input id="ord-name" name="name" type="text" placeholder="e.g. Carlos / Sarah" required />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="ord-notes" data-i18n="lblNotes">Extra Notes (Optional)</label>
+          <input id="ord-notes" name="notes" type="text" placeholder="Extra limes, no onions, extra order of pupusas..." />
+        </div>
+
+        <p class="form-error" id="order-error" role="alert"></p>
+
+        <button type="submit" class="btn btn-terracotta btn-block btn-lg" data-i18n="prepareOrder">
+          Prepare Pickup Order
+        </button>
+      </form>
+    </div>
+
+    <div id="order-confirm-view" hidden>
+      <span class="eyebrow eyebrow-terracotta" data-i18n="confirmEyebrow">Ready for the Plancha</span>
+      <h2 class="modal-title" data-i18n="confirmTitle">Your Order Summary Is Ready</h2>
+      <p class="modal-sub" data-i18n="confirmSub">
+        Send your pre-filled text directly to Taquería El Paso or call our window to confirm pickup right now.
+      </p>
+
+      <div class="confirm-summary" id="confirm-summary"></div>
+
+      <div class="confirm-actions">
+        <a id="sms-launch-btn" href={BUSINESS.phoneHref} class="btn btn-terracotta btn-block btn-lg" data-i18n="sendSms">
+          Text Order to (540) 240-7981
+        </a>
+        <a href={BUSINESS.phoneHref} class="btn btn-marigold btn-block" data-i18n="callDirect">
+          Call (540) 240-7981 Directly
+        </a>
+        <button type="button" id="order-reset-btn" class="btn btn-ghost-dark btn-block" data-i18n="editOrder">
+          Edit Order Details
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
